@@ -85,5 +85,5 @@ a('</svg>')
 svg = "\n".join(o)
 open("src/banner.svg", "w", encoding="utf-8").write(svg)
 page = fitz.open("src/banner.svg")[0]
-page.get_pixmap(matrix=fitz.Matrix(2, 2)).save("banner.png")
+page.get_pixmap(matrix=fitz.Matrix(2, 2)).save("evidence-banner.png")
 print("ok")
