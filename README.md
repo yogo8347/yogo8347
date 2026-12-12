@@ -1,58 +1,136 @@
-# Hi, I'm Yojit Goyal 👋
+<div align="center">
 
-**IIT Roorkee** · data science, machine learning and LLM systems · numbers first, then models
+<img src="banner.svg" width="100%" alt="Yojit Goyal: every number comes with a receipt" />
 
-I like problems where a wrong number is expensive: finance, risk and health data. I build things that show their
-working, so you can check the answer yourself.
+<br/><br/>
 
----
+**IIT Roorkee · data science, machine learning and LLM systems**
 
-## 🔦 Featured: Grounded Financial RAG
+I like problems where a wrong number is expensive, like finance, risk and health data. I build systems that show their working.
 
-[**grounded-financial-rag**](https://github.com/yogo8347/grounded-financial-rag): question answering over SEC-style
-filings where **the model never types a number**.
+[![Email](https://img.shields.io/badge/-yojit__ag@ph.iitr.ac.in-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:yojit_ag@ph.iitr.ac.in)
+[![GitHub](https://img.shields.io/badge/-yogo8347-181717?style=flat&logo=github&logoColor=white)](https://github.com/yogo8347)
 
-```
-question ─► symbolic table engine ─┐
-                                   ├─► answer + a box drawn around every number used
-question ─► LLM picks table cells ─┘     (Python does the arithmetic)
-```
-
-- Every answer carries its **evidence**: filing, page and a bounding box around each figure
-- Handles **amended filings** (the latest wins, the original stays available)
-- Strips **prompt injections** hidden in documents and questions
-- Says `INSUFFICIENT_EVIDENCE` instead of guessing
-- 28 tests, CI on every push, runs on CPU only
+</div>
 
 ---
 
-## 🧪 Other projects
+### the receipt (about me)
+
+```text
+NAME ........... Yojit Goyal
+AT ............. IIT Roorkee, India
+FOCUS .......... finance, risk and health data
+
+CURRENTLY
+  - grounded question answering over financial filings, with evidence boxes
+  - LLM pipelines that extract structured data from messy documents
+  - measuring models honestly: held-out sets, ablations, cross-model checks
+
+BELIEFS
+  - a model should never type a number it cannot point to
+  - "I don't know" is a valid, and often the best, answer
+  - if it is not tested, it is a rumour
+```
+
+---
+
+### toolbox
+
+<div align="center">
+
+**modelling**
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-337AB7?style=flat-square)
+![SHAP](https://img.shields.io/badge/SHAP-6f42c1?style=flat-square)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
+
+**LLM and documents**
+
+![Gemini](https://img.shields.io/badge/Gemini-4285F4?style=flat-square&logo=googlegemini&logoColor=white)
+![PyMuPDF](https://img.shields.io/badge/PyMuPDF-PDF%20parsing-0b7285?style=flat-square)
+![BM25](https://img.shields.io/badge/BM25-retrieval-2b8a3e?style=flat-square)
+
+**shipping**
+
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+
+</div>
+
+---
+
+### featured projects
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+<h4><a href="https://github.com/yogo8347/grounded-financial-rag">🔦 Grounded Financial RAG</a></h4>
+
+Question answering over SEC-style filings where the model never types a number. A symbolic table engine and an LLM that only picks cells; every answer carries a bounding box around each figure used. Handles amended filings, blocks prompt injection and abstains when the evidence is missing. 28 tests, CI, CPU only.
+
+`python` `rag` `pymupdf` `gemini`
+
+</td>
+<td width="50%" valign="top">
+
+<h4><a href="https://github.com/yogo8347/Stochastic-Interest-Rate-Modelling-and-Prediction">📈 Stochastic Interest Rate Modelling</a></h4>
+
+Calibrates the Cox-Ingersoll-Ross model and rebuilds full yield curves from a single 3-month input, reaching R² > 0.85 out of sample.
+
+`stochastic-models` `finance` `python`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+<h4><a href="https://github.com/yogo8347/NIFTY-50-Investment-Intelligence">💹 NIFTY-50 Investment Intelligence</a></h4>
+
+Investment platform on NIFTY-50 data (2000–2021): XGBoost stock prediction with SHAP explanations, Markowitz portfolio optimisation and risk analytics.
+
+`xgboost` `shap` `portfolio-optimisation`
+
+</td>
+<td width="50%" valign="top">
+
+<h4><a href="https://github.com/yogo8347/automated-metadata-generation-system">🗂️ MARS: Automated Metadata Generation</a></h4>
+
+End-to-end system that extracts structured metadata from PDF, DOCX and TXT files using a multi-stage LLM pipeline.
+
+`llm` `rag` `document-ai`
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>more projects</b></summary>
 
 | Project | What it does |
 |---|---|
-| [Stochastic Interest Rate Modelling](https://github.com/yogo8347/Stochastic-Interest-Rate-Modelling-and-Prediction) | Calibrates the Cox-Ingersoll-Ross model and rebuilds full yield curves from one 3-month input (R² > 0.85 out of sample) |
-| [NIFTY-50 Investment Intelligence](https://github.com/yogo8347/NIFTY-50-Investment-Intelligence) | XGBoost stock prediction with SHAP explanations, Markowitz portfolio optimisation and risk analytics |
-| [Automated Metadata Generation (MARS)](https://github.com/yogo8347/automated-metadata-generation-system) | Multi-stage LLM pipeline that extracts structured metadata from PDF, DOCX and TXT files |
 | [Credit Card Default Prediction](https://github.com/yogo8347/Credit-Card-Default-Prediction-using-Machine-Learning) | EDA, SMOTE and feature engineering with Random Forest and XGBoost |
 | [Flight Delay Prediction](https://github.com/yogo8347/Flight-Delay-Prediction-ML) | Delay classification and regression with SHAP interpretability |
-| [Cancer EDA and ML](https://github.com/yogo8347/cancer-eda-ml) | Severity prediction on 50,000 patient records |
+
+</details>
 
 ---
 
-## 🧰 Toolbox
+### github stats
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost-337AB7)
-![SHAP](https://img.shields.io/badge/SHAP-explainability-6f42c1)
-![Gemini](https://img.shields.io/badge/Gemini-LLM-4285F4?logo=googlegemini&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
+<div align="center">
+
+<img src="https://github-readme-streak-stats.herokuapp.com?user=yogo8347&theme=tokyonight&hide_border=true&background=0D1117&ring=D2A8FF&fire=D2A8FF&currStreakLabel=58A6FF" height="160" />
+
+</div>
 
 ---
 
-## 📫 Reach me
+<div align="center">
 
-[yojit_ag@ph.iitr.ac.in](mailto:yojit_ag@ph.iitr.ac.in)
+*if a model gives you a number, it should also give you the receipt.*
 
-*If a model gives you a number, it should also give you the receipt.*
+</div>
