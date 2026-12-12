@@ -117,6 +117,26 @@ End-to-end system that extracts structured metadata from PDF, DOCX and TXT files
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+<h4><a href="https://github.com/yogo8347/promo-finder">🎬 Promo Finder</a></h4>
+
+Reads a microdrama's timestamped screenplays and returns ranked 20-60 second promo clips, each opening on a hook and cutting on a cliffhanger, with exact timestamps and a posting order. Runs free on rules alone, or with an LLM judge. [Live app](https://promo-finder-yojit.streamlit.app).
+
+`streamlit` `llm` `ranking`
+
+</td>
+<td width="50%" valign="top">
+
+<h4><a href="https://github.com/yogo8347/x-gboost-entity-resolution">🧩 Business Entity Resolution</a></h4>
+
+Matches business records across 24M noisy multilingual rows: multi-key blocking, LightGBM, fine-tuned cross-encoders and a cluster-aware verifier. Amazon ML Challenge 2026, 0.9813 macro F0.5.
+
+`lightgbm` `cross-encoder` `entity-resolution`
+
+</td>
+</tr>
 </table>
 
 <details>
