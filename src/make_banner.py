@@ -1,89 +1,141 @@
-"""Builds banner.png: an 'evidence board' for the profile README (rendered with PyMuPDF)."""
+"""Builds evidence-wall.png: an illustrated 'evidence wall' for the profile README.
+
+Rendered with PyMuPDF (no gradients, so glows are stacked translucent shapes).
+Run from the repo root:  python src/make_banner.py
+"""
 import random
+
 import fitz
 
-random.seed(7)
 W, H = 1200, 400
 o = []
 a = o.append
 a(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">')
 a(f'<rect width="{W}" height="{H}" fill="#0b0f1a"/>')
 
-# soft colour pools, stacked translucent circles
+
 def pool(cx, cy, r, color, peak, n=26):
     for i in range(n):
         a(f'<circle cx="{cx}" cy="{cy}" r="{r*(1-i/n):.0f}" fill="{color}" fill-opacity="{peak/n:.4f}"/>')
-pool(240, 120, 330, "#2f6bff", 0.34)
-pool(980, 330, 380, "#8b5cf6", 0.30)
-pool(700, 40, 230, "#06b6d4", 0.16)
 
-# dotted grid
-for gx in range(20, W, 24):
-    for gy in range(20, H, 24):
-        a(f'<rect x="{gx}" y="{gy}" width="1.6" height="1.6" fill="#8aa4d6" fill-opacity="0.16"/>')
 
-# ---- table (right) ----
-tx, ty = 600, 34
-cw, ch = 112, 38
-cols = ["", "2020", "2021", "2022", "2023"]
-rows = [
-    ("Net sales",      ["1,020", "1,050", "1,200", "1,180"]),
-    ("Cost of sales",  ["  560", "  590", "  640", "  660"]),
-    ("Gross profit",   ["  460", "  460", "  560", "  520"]),
-    ("Operating exp.", ["  205", "  210", "  230", "  240"]),
-    ("Net income",     ["  178", "  190", "  230", "  215"]),
-]
-a(f'<rect x="{tx-14}" y="{ty-14}" width="{cw*5+28}" height="{ch*6+28}" rx="10" fill="#0f1628" fill-opacity="0.92" stroke="#2a3a66"/>')
-for ci, c in enumerate(cols):
-    anchor = "" if ci == 0 else 'text-anchor="end"'
-    xx = tx + ci*cw + (12 if ci == 0 else cw-12)
-    a(f'<text x="{xx}" y="{ty+25}" font-family="Courier" font-size="15" fill="#6f86bf" {anchor}>{c}</text>')
-a(f'<line x1="{tx}" y1="{ty+ch}" x2="{tx+cw*5}" y2="{ty+ch}" stroke="#2a3a66"/>')
-cell_pos = {}
-for ri, (label, vals) in enumerate(rows):
-    y = ty + ch*(ri+1)
-    if ri % 2 == 1:
-        a(f'<rect x="{tx}" y="{y}" width="{cw*5}" height="{ch}" fill="#16203a" fill-opacity="0.6"/>')
-    a(f'<text x="{tx+12}" y="{y+25}" font-family="Courier" font-size="16" fill="#b6c4e6">{label}</text>')
-    for vi, v in enumerate(vals):
-        x = tx + (vi+1)*cw + cw - 12
-        a(f'<text x="{x}" y="{y+25}" font-family="Courier" font-size="17" fill="#e8eefc" text-anchor="end">{v.strip()}</text>')
-        cell_pos[(ri, vi)] = (tx+(vi+1)*cw+6, y+6, cw-12, ch-12)
+pool(300, 140, 360, "#2f6bff", 0.30)
+pool(1000, 320, 380, "#8b5cf6", 0.28)
+pool(700, 20, 240, "#06b6d4", 0.14)
 
-def box(ri, vi, color, fill, width=2.5):
-    x, y, w, h = cell_pos[(ri, vi)]
-    a(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{fill}" fill-opacity="0.28" stroke="{color}" stroke-width="{width}"/>')
-    return (x, y, w, h)
+# pegboard dots
+for gx in range(20, W, 22):
+    for gy in range(20, H, 22):
+        a(f'<rect x="{gx}" y="{gy}" width="1.8" height="1.8" fill="#8aa4d6" fill-opacity="0.14"/>')
 
-# two picked cells (net sales 2022 -> 2023): highlighted, plus red evidence box on the answer cell
-c1 = box(0, 2, "#ffd33d", "#ffd33d")
-c2 = box(0, 3, "#ff5d5d", "#ff5d5d", 3)
-# tags
-a(f'<rect x="{c1[0]+c1[2]-34}" y="{c1[1]-12}" width="34" height="16" rx="8" fill="#ffd33d"/><text x="{c1[0]+c1[2]-17}" y="{c1[1]}" font-family="Helvetica" font-size="11" font-weight="bold" fill="#241a00" text-anchor="middle">c1</text>')
-a(f'<rect x="{c2[0]+c2[2]-34}" y="{c2[1]-12}" width="34" height="16" rx="8" fill="#ff5d5d"/><text x="{c2[0]+c2[2]-17}" y="{c2[1]}" font-family="Helvetica" font-size="11" font-weight="bold" fill="#2a0000" text-anchor="middle">c2</text>')
 
-# ---- calculation chip (bottom right) ----
-cx, cy = tx + 40, ty + ch*6 + 40
-a(f'<rect x="{cx}" y="{cy}" width="{cw*5-80}" height="52" rx="10" fill="#0f1628" stroke="#3b82f6" stroke-opacity="0.8"/>')
-a(f'<text x="{cx+20}" y="{cy+22}" font-family="Courier" font-size="13" fill="#6f86bf">python</text>')
-a(f'<text x="{cx+20}" y="{cy+43}" font-family="Courier" font-size="19" fill="#e8eefc">c2 - c1  =  <tspan fill="#7ee787" font-weight="bold">-20</tspan></text>')
-a(f'<rect x="{cx+cw*5-80-190}" y="{cy+14}" width="170" height="24" rx="12" fill="#12331f" stroke="#7ee787" stroke-opacity="0.7"/>')
-a(f'<text x="{cx+cw*5-80-105}" y="{cy+31}" font-family="Helvetica" font-size="12" font-weight="bold" fill="#7ee787" text-anchor="middle">EVIDENCE ATTACHED</text>')
-# connector lines from cells to the chip
-a(f'<path d="M{c1[0]+c1[2]/2} {c1[1]+c1[3]} V{cy-18} H{cx+60} V{cy}" fill="none" stroke="#ffd33d" stroke-width="2" stroke-dasharray="5 4"/>')
-a(f'<path d="M{c2[0]+c2[2]/2} {c2[1]+c2[3]} V{cy-10} H{cx+90} V{cy}" fill="none" stroke="#ff5d5d" stroke-width="2" stroke-dasharray="5 4"/>')
+def pin(x, y, color="#ff5d5d"):
+    a(f'<circle cx="{x}" cy="{y+2}" r="7" fill="#000" fill-opacity="0.35"/>')
+    a(f'<circle cx="{x}" cy="{y}" r="6.5" fill="{color}"/>')
+    a(f'<circle cx="{x-2}" cy="{y-2}" r="2" fill="#fff" fill-opacity="0.55"/>')
 
-# ---- name (left) ----
-a('<text x="64" y="146" font-family="Helvetica" font-size="84" font-weight="bold" fill="#f4f7ff">Yojit</text>')
-a('<text x="64" y="232" font-family="Helvetica" font-size="84" font-weight="bold" fill="#f4f7ff">Goyal</text>')
-a('<rect x="66" y="256" width="150" height="6" rx="3" fill="#ffd33d"/><rect x="224" y="256" width="60" height="6" rx="3" fill="#ff5d5d"/><rect x="292" y="256" width="40" height="6" rx="3" fill="#7ee787"/>')
-a('<text x="66" y="294" font-family="Courier" font-size="21" fill="#9fb4e6">data science · ML · LLM systems</text>')
-a('<text x="66" y="326" font-family="Courier" font-size="19" fill="#6f86bf">IIT Roorkee</text>')
-a('<text x="66" y="358" font-family="Courier" font-size="19" fill="#7ee787">&gt; every number comes with a receipt</text>')
+
+# ---------------- red strings (drawn first, under the paper) ----------------
+a('<path d="M705 118 C 760 160, 790 220, 862 214" fill="none" stroke="#ff5d5d" stroke-width="2.6"/>')
+a('<path d="M1024 266 C 990 300, 960 300, 930 272" fill="none" stroke="#ff5d5d" stroke-width="2.2" stroke-opacity="0.8"/>')
+
+# ---------------- name card (left) ----------------
+a('<g transform="rotate(-2 265 200)">')
+a('<rect x="66" y="104" width="420" height="214" rx="12" fill="#000" fill-opacity="0.35"/>')
+a('<rect x="60" y="96" width="420" height="214" rx="12" fill="#f4f1e8"/>')
+a('<rect x="60" y="96" width="420" height="40" rx="12" fill="#1b2a4e"/><rect x="60" y="120" width="420" height="16" fill="#1b2a4e"/>')
+a('<text x="82" y="122" font-family="Courier" font-size="15" font-weight="bold" fill="#9fb4e6">ANALYST ID  /  FINANCE + ML</text>')
+a('<circle cx="448" cy="116" r="7" fill="#7ee787"/>')
+a('<text x="80" y="198" font-family="Helvetica" font-size="62" font-weight="bold" fill="#14213d">Yojit Goyal</text>')
+a('<rect x="82" y="212" width="120" height="5" rx="2.5" fill="#ffd33d"/><rect x="208" y="212" width="46" height="5" rx="2.5" fill="#ff5d5d"/><rect x="260" y="212" width="30" height="5" rx="2.5" fill="#2da44e"/>')
+a('<text x="82" y="246" font-family="Courier" font-size="17" fill="#3a4a6b">data science · ML · LLM systems</text>')
+a('<text x="82" y="270" font-family="Courier" font-size="17" fill="#3a4a6b">IIT Roorkee</text>')
+a('<text x="82" y="298" font-family="Helvetica" font-size="15" font-style="italic" fill="#b3261e">every number comes with a receipt</text>')
+random.seed(3)
+bx = 352
+for _ in range(22):
+    wd = random.choice([1.5, 2, 3])
+    a(f'<rect x="{bx}" y="262" width="{wd}" height="30" fill="#14213d"/>')
+    bx += wd + 2
+a('<path d="M96 88 v-26 a9 9 0 0 1 18 0 v40" fill="none" stroke="#9aa5b8" stroke-width="3.5"/>')
+a('</g>')
+
+# ---------------- pinned filing page (middle) ----------------
+a('<g transform="rotate(2 645 190)">')
+a('<rect x="526" y="52" width="250" height="300" rx="3" fill="#000" fill-opacity="0.35"/>')
+a('<rect x="520" y="44" width="250" height="300" rx="3" fill="#fbfbf7"/>')
+a('<text x="538" y="78" font-family="Courier" font-size="13" font-weight="bold" fill="#24292f">ACME CORP · FORM 10-K/A</text>')
+a('<text x="538" y="96" font-family="Courier" font-size="11" fill="#6e7781">amended filing · page 3</text>')
+a('<line x1="538" y1="106" x2="752" y2="106" stroke="#d0d7de"/>')
+rows = [("Net sales", "1,180"), ("Cost of sales", "660"), ("Gross profit", "520"),
+        ("Operating exp.", "240"), ("Interest", "18"), ("Net income", "215")]
+for i, (lab, val) in enumerate(rows):
+    y = 130 + i * 34
+    if i % 2 == 1:
+        a(f'<rect x="530" y="{y-17}" width="230" height="28" fill="#eef2fb"/>')
+    a(f'<text x="538" y="{y}" font-family="Courier" font-size="13" fill="#24292f">{lab}</text>')
+    a(f'<text x="752" y="{y}" font-family="Courier" font-size="14" fill="#24292f" text-anchor="end">{val}</text>')
+a('<rect x="698" y="111" width="60" height="26" rx="3" fill="#ffd33d" fill-opacity="0.55"/>')
+a('<rect x="696" y="109" width="64" height="30" rx="3" fill="none" stroke="#e5534b" stroke-width="2.6"/>')
+a('<text x="538" y="330" font-family="Courier" font-size="10" fill="#8c959f">source: filing 0001-24-017 · p.3</text>')
+pin(645, 52)
+a('</g>')
+
+# magnifier over the figure
+a('<circle cx="722" cy="126" r="40" fill="#bcd0ff" fill-opacity="0.13" stroke="#d6e0ff" stroke-width="6"/>')
+a('<circle cx="722" cy="126" r="40" fill="none" stroke="#000" stroke-opacity="0.25" stroke-width="2"/>')
+a('<line x1="752" y1="157" x2="786" y2="196" stroke="#8b5a2b" stroke-width="11" stroke-linecap="round"/>')
+a('<line x1="752" y1="157" x2="762" y2="169" stroke="#d6e0ff" stroke-width="9" stroke-linecap="round"/>')
+
+
+# ---------------- sticky notes (right) ----------------
+def sticky(x, y, w, h, color, rot, lines):
+    cx, cy = x + w / 2, y + h / 2
+    a(f'<g transform="rotate({rot} {cx} {cy})">')
+    a(f'<rect x="{x+5}" y="{y+7}" width="{w}" height="{h}" fill="#000" fill-opacity="0.35"/>')
+    a(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"/>')
+    a(f'<rect x="{x}" y="{y}" width="{w}" height="14" fill="#000" fill-opacity="0.07"/>')
+    for i, (t, bold) in enumerate(lines):
+        wt = "bold" if bold else "normal"
+        a(f'<text x="{x+14}" y="{y+40+i*22}" font-family="Helvetica" font-size="16" font-weight="{wt}" font-style="italic" fill="#2b2b2b">{t}</text>')
+    a('</g>')
+
+
+sticky(830, 30, 156, 126, "#ffe27a", -4, [("latest filing", True), ("wins:", True), ("amendments", False), ("override", False)])
+sticky(1008, 48, 156, 126, "#ffb3d1", 3, [("the model", False), ("only picks cells.", False), ("Python does", True), ("the math", True)])
+
+# ---------------- answer card ----------------
+a('<g transform="rotate(2 925 270)">')
+a('<rect x="838" y="196" width="200" height="146" rx="6" fill="#000" fill-opacity="0.35" transform="translate(6,7)"/>')
+a('<rect x="838" y="196" width="200" height="146" rx="6" fill="#f7f9ff"/>')
+a('<rect x="838" y="196" width="200" height="34" rx="6" fill="#16213d"/><rect x="838" y="214" width="200" height="16" fill="#16213d"/>')
+a('<text x="854" y="219" font-family="Courier" font-size="14" font-weight="bold" fill="#9fb4e6">ANSWER</text>')
+a('<text x="854" y="278" font-family="Helvetica" font-size="52" font-weight="bold" fill="#14213d">1,180</text>')
+a('<text x="854" y="304" font-family="Courier" font-size="13" fill="#2da44e">✓ page 3 · box attached</text>')
+a('<text x="854" y="326" font-family="Courier" font-size="13" fill="#2da44e">✓ checked by Python</text>')
+pin(938, 196, "#4f8cff")
+a('</g>')
+
+# ---------------- stamp ----------------
+a('<g transform="rotate(-14 1124 304)">')
+a('<circle cx="1124" cy="304" r="52" fill="none" stroke="#ff5d5d" stroke-width="5" stroke-opacity="0.9"/>')
+a('<circle cx="1124" cy="304" r="43" fill="none" stroke="#ff5d5d" stroke-width="2" stroke-opacity="0.9"/>')
+a('<text x="1124" y="302" font-family="Helvetica" font-size="14.5" font-weight="bold" fill="#ff5d5d" text-anchor="middle">GROUNDED</text>')
+a('<text x="1124" y="320" font-family="Courier" font-size="11" font-weight="bold" fill="#ff5d5d" text-anchor="middle">EVIDENCE ✓</text>')
+a('</g>')
+
+# ---------------- skill chips ----------------
+x = 66
+for c in ["Python", "RAG", "XGBoost", "SHAP", "LLMs"]:
+    wch = 14 + len(c) * 10
+    a(f'<rect x="{x}" y="346" width="{wch}" height="28" rx="14" fill="#101a33" stroke="#3b5bdb" stroke-opacity="0.8"/>')
+    a(f'<text x="{x+wch/2}" y="365" font-family="Courier" font-size="14" fill="#cfe0ff" text-anchor="middle">{c}</text>')
+    x += wch + 10
+
 a('</svg>')
 
 svg = "\n".join(o)
 open("src/banner.svg", "w", encoding="utf-8").write(svg)
 page = fitz.open("src/banner.svg")[0]
-page.get_pixmap(matrix=fitz.Matrix(2, 2)).save("evidence-banner.png")
+page.get_pixmap(matrix=fitz.Matrix(2, 2)).save("evidence-wall.png")
 print("ok")

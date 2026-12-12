@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="evidence-banner.png" width="100%" alt="Yojit Goyal: a financial table with two picked cells linked to a Python calculation and an evidence-attached badge" />
+<img src="evidence-wall.png" width="100%" alt="Yojit Goyal as an analyst ID card on an evidence wall: a pinned filing, a magnifier on the figure, red string to a verified answer and a GROUNDED stamp" />
 
 <br/><br/>
 
