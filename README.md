@@ -2,7 +2,11 @@
 
 <img src="jungle-monkey.jpg" width="100%" alt="Pixel-art night desk scene: a monkey in a hoodie and headphones codes at two monitors, with a jungle full of animals outside the windows" />
 
-<br/><br/>
+<br/>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=58A6FF&center=true&vCenter=true&width=760&lines=every+number+comes+with+a+receipt;the+model+picks+cells%2C+Python+does+the+math;abstain+when+the+evidence+is+missing" alt="Typing tagline: every number comes with a receipt" />
+
+<br/>
 
 **IIT Roorkee · Data Science · ML · LLM Systems**
 
@@ -127,7 +131,12 @@ End-to-end system that extracts structured metadata from PDF, DOCX and TXT files
 
 <div align="center">
 
-<img src="https://github-readme-streak-stats.herokuapp.com?user=yogo8347&theme=tokyonight&hide_border=true&background=0D1117&ring=D2A8FF&fire=D2A8FF&currStreakLabel=58A6FF" height="160" />
+<img src="https://github-readme-streak-stats.herokuapp.com?user=yogo8347&theme=tokyonight&hide_border=true&background=0D1117&ring=D2A8FF&fire=D2A8FF&currStreakLabel=58A6FF" height="160" alt="GitHub streak" />
+
+<br/>
+
+<img src="https://github-readme-stats.vercel.app/api?username=yogo8347&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" height="160" alt="GitHub stats" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=yogo8347&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" height="160" alt="Top languages" />
 
 </div>
 
@@ -136,5 +145,11 @@ End-to-end system that extracts structured metadata from PDF, DOCX and TXT files
 <div align="center">
 
 *if a model gives you a number, it should also give you the receipt.*
+
+<br/>
+
+<img src="https://komarev.com/ghpvc/?username=yogo8347&style=flat-square&color=1f6feb&label=visitors" alt="Profile visitors" />
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2f6bff,100:8b5cf6&height=120&section=footer" width="100%" alt="" />
 
 </div>
