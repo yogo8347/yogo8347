@@ -88,11 +88,11 @@ Question answering over SEC-style filings where the model never types a number. 
 </td>
 <td width="50%" valign="top">
 
-<h4><a href="https://github.com/yogo8347/Stochastic-Interest-Rate-Modelling-and-Prediction">📈 Stochastic Interest Rate Modelling</a></h4>
+<h4><a href="https://github.com/yogo8347/rag-evaluations">📝 Meeting Summariser</a></h4>
 
-Calibrates the Cox-Ingersoll-Ross model and rebuilds full yield curves from a single 3-month input, reaching R² > 0.85 out of sample.
+A RAG chatbot over meeting transcripts (public AMI/QMSum data) that answers questions and summarises from retrieved chunks, tested against the same model with no retrieval: 17 of 20 questions correct with retrieval, 0 without. Small test, honest limits written up.
 
-`stochastic-models` `finance` `python`
+`rag` `chroma` `llm-evaluation`
 
 </td>
 </tr>
