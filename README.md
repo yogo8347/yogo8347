@@ -139,7 +139,6 @@ End-to-end system that extracts structured metadata from PDF, DOCX and TXT files
 <br/>
 
 <img src="https://github-readme-stats.vercel.app/api?username=yogo8347&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" height="160" alt="GitHub stats" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=yogo8347&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" height="160" alt="Top languages" />
 
 </div>
 
@@ -147,6 +146,12 @@ End-to-end system that extracts structured metadata from PDF, DOCX and TXT files
 
 <div align="center">
 
+<img src="https://komarev.com/ghpvc/?username=yogo8347&style=flat-square&color=1f6feb&label=visitors" alt="Profile visitors" />
+
+<br/><br/>
+
 *if a model gives you a number, it should also give you the receipt.*
+
+*cite first. ship second. sleep... eventually.*
 
 </div>
