@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="banner.png" width="100%" alt="Illustrated desk scene: a developer at two monitors running a grounded financial question-answering pipeline" />
+<img src="banner.png" width="100%" alt="Yojit Goyal: a financial table with two picked cells linked to a Python calculation and an evidence-attached badge" />
 
 <br/><br/>
 
