@@ -149,10 +149,4 @@ End-to-end system that extracts structured metadata from PDF, DOCX and TXT files
 
 *if a model gives you a number, it should also give you the receipt.*
 
-<br/>
-
-<img src="https://komarev.com/ghpvc/?username=yogo8347&style=flat-square&color=1f6feb&label=visitors" alt="Profile visitors" />
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2f6bff,100:8b5cf6&height=120&section=footer" width="100%" alt="" />
-
 </div>
