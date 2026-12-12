@@ -2,11 +2,7 @@
 
 <img src="jungle-monkey.jpg" width="100%" alt="Pixel-art night desk scene: a monkey in a hoodie and headphones codes at two monitors, with a jungle full of animals outside the windows" />
 
-<br/>
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=58A6FF&center=true&vCenter=true&width=760&lines=every+number+comes+with+a+receipt;the+model+picks+cells%2C+Python+does+the+math;abstain+when+the+evidence+is+missing" alt="Typing tagline: every number comes with a receipt" />
-
-<br/>
+<br/><br/>
 
 **IIT Roorkee · Data Science · ML · LLM Systems**
 
@@ -138,6 +134,20 @@ End-to-end system that extracts structured metadata from PDF, DOCX and TXT files
 
 <img src="https://github-readme-stats.vercel.app/api?username=yogo8347&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" height="160" alt="GitHub stats" />
 <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=yogo8347&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117" height="160" alt="Top languages" />
+
+</div>
+
+---
+
+### contribution snake
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yogo8347/yogo8347/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/yogo8347/yogo8347/output/github-contribution-grid-snake.svg" />
+  <img alt="Snake eating my contribution graph" src="https://raw.githubusercontent.com/yogo8347/yogo8347/output/github-contribution-grid-snake-dark.svg" />
+</picture>
 
 </div>
 
