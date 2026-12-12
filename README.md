@@ -24,16 +24,16 @@ location: IIT Roorkee, India
 focus: finance, risk and health data
 
 working_on:
-  - grounded financial QA where the model never types a number
-  - LLM pipelines that pull structured metadata from messy documents
-  - explainable ML for markets and credit risk
-  - honest evaluation: held-out sets, ablations, cross-model checks
+  - financial QA that cites its evidence, with every figure traced to a page box
+  - LLM pipelines that turn messy PDFs and DOCX files into structured metadata
+  - RAG tests with baselines, held-out questions and cross-model checks
+  - entity matching across millions of noisy records (LightGBM + cross-encoders)
 
 interests:
-  - making LLMs trustworthy on numbers
-  - evidence-first answers over confident guesses
-  - evaluation over vibes
-  - explainable models (SHAP) for high-stakes data
+  - LLMs you can audit instead of just trust
+  - answers that point back to their source
+  - ablations over demos
+  - ML for finance and risk that can explain itself
 ```
 
 ---
