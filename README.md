@@ -21,7 +21,7 @@ I build question-answering and ML systems for numbers that matter, then make sur
 ```yaml
 name: Yojit Goyal
 location: IIT Roorkee, India
-previous: [ICICI Lombard, Mount Diggers]
+previous: [ICICI Lombard, Tohfakart, Mount Diggers]
 focus: finance, risk and health data
 
 working_on:
