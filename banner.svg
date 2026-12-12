@@ -1,37 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" shape-rendering="crispEdges">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0d1117"/>
-      <stop offset="1" stop-color="#16213a"/>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="1" stop-color="#1a1f4a"/>
     </linearGradient>
-    <linearGradient id="hi" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#58a6ff"/>
-      <stop offset="1" stop-color="#d2a8ff"/>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14306b"/>
+      <stop offset="1" stop-color="#2a1f6b"/>
     </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb43a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffb43a" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="1200" height="300" fill="url(#bg)"/>
-  <g stroke="#58a6ff" stroke-opacity="0.07">
-    <path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200"/>
-    <path d="M100 0V300M300 0V300M500 0V300M700 0V300M900 0V300M1100 0V300"/>
+  <rect width="1200" height="400" fill="url(#wall)"/>
+  <!-- stars -->
+  <g fill="#9fb4ff" opacity="0.5">
+    <rect x="60" y="30" width="4" height="4"/><rect x="330" y="18" width="4" height="4"/>
+    <rect x="610" y="26" width="4" height="4"/><rect x="900" y="14" width="4" height="4"/>
+    <rect x="1120" y="40" width="4" height="4"/><rect x="190" y="70" width="4" height="4"/>
   </g>
-  <text x="70" y="125" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#f0f6fc">Yojit Goyal</text>
-  <rect x="72" y="148" width="360" height="5" rx="2.5" fill="url(#hi)"/>
-  <text x="72" y="200" font-family="Consolas, Menlo, monospace" font-size="26" fill="#8b949e">data science · ML · LLM systems that show their working</text>
-  <text x="72" y="244" font-family="Consolas, Menlo, monospace" font-size="20" fill="#58a6ff">&gt; every number comes with a receipt_</text>
-  <!-- receipt -->
-  <g transform="translate(860,28) rotate(3 150 120)">
-    <path d="M0 0H280V230l-14 -10 -14 10 -14 -10 -14 10 -14 -10 -14 10 -14 -10 -14 10 -14 -10 -14 10 -14 -10 -14 10 -14 -10 -14 10 -14 -10 -14 10 -14 -10 -14 10 -14 -10V0Z" fill="#f0f6fc"/>
-    <g font-family="Consolas, Menlo, monospace" font-size="15" fill="#24292f">
-      <text x="24" y="38" font-weight="700">ANSWER RECEIPT</text>
-      <text x="24" y="62">------------------------</text>
-      <text x="24" y="88">net sales 2022</text>
-      <text x="236" y="88" text-anchor="end">1,180</text>
-      <text x="24" y="112">source   10-K/A p.3</text>
-      <text x="24" y="136">box      [x0 y0 x1 y1]</text>
-      <text x="24" y="160">checked  by python</text>
-      <text x="24" y="184">------------------------</text>
-      <text x="24" y="208" font-weight="700">EVIDENCE: attached</text>
-    </g>
-    <rect x="20" y="72" width="224" height="22" rx="3" fill="#ffd33d" fill-opacity="0.45"/>
+  <!-- lamp glow + lamp -->
+  <circle cx="95" cy="250" r="140" fill="url(#glow)"/>
+  <rect x="86" y="300" width="18" height="60" fill="#3b2a1a"/>
+  <rect x="60" y="352" width="70" height="12" fill="#3b2a1a"/>
+  <polygon points="56,300 134,300 118,236 72,236" fill="#ffb43a"/>
+  <polygon points="72,236 118,236 112,250 78,250" fill="#ffd27a"/>
+  <!-- big monitor -->
+  <rect x="190" y="40" width="560" height="290" fill="#0a0e22"/>
+  <rect x="202" y="52" width="536" height="266" fill="url(#screen)"/>
+  <text x="226" y="92" font-family="Consolas, Menlo, monospace" font-size="26" font-weight="700" fill="#cfe3ff">GROUNDED PIPELINE ACTIVE</text>
+  <!-- pipeline boxes -->
+  <g font-family="Consolas, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="222" y="120" width="92" height="52" fill="#1fb6a0"/>
+    <text x="268" y="142" fill="#04121a">Table</text><text x="268" y="160" fill="#04121a">Engine</text>
+    <rect x="334" y="120" width="92" height="52" fill="#4f7bf0"/>
+    <text x="380" y="142" fill="#fff">LLM picks</text><text x="380" y="160" fill="#fff">cells</text>
+    <rect x="446" y="120" width="92" height="52" fill="#8a5cf0"/>
+    <text x="492" y="142" fill="#fff">Python</text><text x="492" y="160" fill="#fff">math</text>
+    <rect x="558" y="120" width="92" height="52" fill="#f0a030"/>
+    <text x="604" y="142" fill="#1a1000">Evidence</text><text x="604" y="160" fill="#1a1000">boxes</text>
   </g>
+  <g fill="#cfe3ff">
+    <polygon points="316,142 330,146 316,150"/><polygon points="428,142 442,146 428,150"/><polygon points="540,142 554,146 540,150"/>
+  </g>
+  <!-- answer strip -->
+  <rect x="222" y="196" width="428" height="40" fill="#0a0e22" opacity="0.7"/>
+  <text x="236" y="222" font-family="Consolas, Menlo, monospace" font-size="16" fill="#7ee787">answer: 1,180  ✓ page 3 · box attached</text>
+  <rect x="222" y="252" width="300" height="10" fill="#ffd33d" opacity="0.8"/>
+  <rect x="222" y="270" width="380" height="10" fill="#cfe3ff" opacity="0.25"/>
+  <rect x="222" y="288" width="250" height="10" fill="#cfe3ff" opacity="0.25"/>
+  <!-- monitor stand -->
+  <rect x="440" y="330" width="60" height="26" fill="#0a0e22"/>
+  <rect x="390" y="356" width="160" height="12" fill="#0a0e22"/>
+  <!-- code monitor -->
+  <rect x="790" y="70" width="330" height="230" fill="#0a0e22"/>
+  <rect x="800" y="80" width="310" height="210" fill="#0d1b3a"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="13">
+    <text x="816" y="106" fill="#7ee787">def solve(question):</text>
+    <text x="832" y="128" fill="#cfe3ff">cells = pick_cells(q)</text>
+    <text x="832" y="150" fill="#cfe3ff">value = safe_eval(expr)</text>
+    <text x="832" y="172" fill="#d2a8ff">return value, boxes</text>
+    <text x="816" y="204" fill="#7ee787">def test_abstains():</text>
+    <text x="832" y="226" fill="#cfe3ff">assert answer == "INSUFFICIENT"</text>
+    <text x="816" y="258" fill="#ffd33d">28 passed ✓</text>
+  </g>
+  <rect x="930" y="300" width="50" height="40" fill="#0a0e22"/>
+  <rect x="900" y="340" width="110" height="10" fill="#0a0e22"/>
+  <!-- desk -->
+  <rect x="0" y="368" width="1200" height="32" fill="#2a1d14"/>
+  <rect x="0" y="368" width="1200" height="5" fill="#3d2b1d"/>
+  <!-- mug -->
+  <rect x="640" y="338" width="34" height="30" fill="#e8e8f0"/><rect x="674" y="346" width="10" height="14" fill="none" stroke="#e8e8f0" stroke-width="4"/>
+  <!-- person silhouette from behind -->
+  <rect x="420" y="250" width="90" height="130" fill="#241a3d"/>
+  <rect x="438" y="196" width="54" height="62" fill="#241a3d"/>
+  <rect x="438" y="190" width="54" height="22" fill="#2b1d12"/>
 </svg>

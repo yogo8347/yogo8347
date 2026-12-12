@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="banner.svg" width="100%" alt="Yojit Goyal: every number comes with a receipt" />
+<img src="banner.svg" width="100%" alt="Yojit Goyal's setup: a grounded financial RAG pipeline on screen" />
 
 <br/><br/>
 
-**IIT Roorkee · data science, machine learning and LLM systems**
+**IIT Roorkee · Data Science · ML · LLM Systems**
 
-I like problems where a wrong number is expensive, like finance, risk and health data. I build systems that show their working.
+I build question-answering and ML systems for numbers that matter, then make sure every answer can show its proof.
 
 [![Email](https://img.shields.io/badge/-yojit__ag@ph.iitr.ac.in-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:yojit_ag@ph.iitr.ac.in)
 [![GitHub](https://img.shields.io/badge/-yogo8347-181717?style=flat&logo=github&logoColor=white)](https://github.com/yogo8347)
@@ -15,46 +15,50 @@ I like problems where a wrong number is expensive, like finance, risk and health
 
 ---
 
-### the receipt (about me)
+### about me
 
-```text
-NAME ........... Yojit Goyal
-AT ............. IIT Roorkee, India
-FOCUS .......... finance, risk and health data
+```yaml
+name: Yojit Goyal
+location: IIT Roorkee, India
+focus: finance, risk and health data
 
-CURRENTLY
-  - grounded question answering over financial filings, with evidence boxes
-  - LLM pipelines that extract structured data from messy documents
-  - measuring models honestly: held-out sets, ablations, cross-model checks
+working_on:
+  - grounded financial QA where the model never types a number
+  - LLM pipelines that pull structured metadata from messy documents
+  - explainable ML for markets and credit risk
+  - honest evaluation: held-out sets, ablations, cross-model checks
 
-BELIEFS
-  - a model should never type a number it cannot point to
-  - "I don't know" is a valid, and often the best, answer
-  - if it is not tested, it is a rumour
+interests:
+  - making LLMs trustworthy on numbers
+  - evidence-first answers over confident guesses
+  - evaluation over vibes
+  - explainable models (SHAP) for high-stakes data
 ```
 
 ---
 
-### toolbox
+### tech stack
 
 <div align="center">
 
-**modelling**
+**ai / llm**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-4285F4?style=flat-square&logo=googlegemini&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/sklearn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
 ![XGBoost](https://img.shields.io/badge/XGBoost-337AB7?style=flat-square)
 ![SHAP](https://img.shields.io/badge/SHAP-6f42c1?style=flat-square)
+
+**data / retrieval**
+
+![PyMuPDF](https://img.shields.io/badge/PyMuPDF-0b7285?style=flat-square)
+![BM25](https://img.shields.io/badge/BM25-2b8a3e?style=flat-square)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
+
+**dev / infra**
+
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
-
-**LLM and documents**
-
-![Gemini](https://img.shields.io/badge/Gemini-4285F4?style=flat-square&logo=googlegemini&logoColor=white)
-![PyMuPDF](https://img.shields.io/badge/PyMuPDF-PDF%20parsing-0b7285?style=flat-square)
-![BM25](https://img.shields.io/badge/BM25-retrieval-2b8a3e?style=flat-square)
-
-**shipping**
-
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
