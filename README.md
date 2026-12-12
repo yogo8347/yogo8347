@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="banner.png" width="100%" alt="Yojit Goyal: a filing is scanned, the figure is boxed, and the answer prints with a receipt" />
+<img src="banner.png" width="100%" alt="Illustrated desk scene: a developer at two monitors running a grounded financial question-answering pipeline" />
 
 <br/><br/>
 
