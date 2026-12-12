@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="evidence-wall.png" width="100%" alt="Yojit Goyal as an analyst ID card on an evidence wall: a pinned filing, a magnifier on the figure, red string to a verified answer and a GROUNDED stamp" />
+<img src="jungle-monkey.jpg" width="100%" alt="Pixel-art night desk scene: a monkey in a hoodie and headphones codes at two monitors, with a jungle full of animals outside the windows" />
 
 <br/><br/>
 
