@@ -14,7 +14,7 @@ I build question-answering and ML systems for numbers that matter, then make sur
 
 [![Email](https://img.shields.io/badge/-yojit__ag@ph.iitr.ac.in-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:yojit_ag@ph.iitr.ac.in)
 [![GitHub](https://img.shields.io/badge/-yogo8347-181717?style=flat&logo=github&logoColor=white)](https://github.com/yogo8347)
-[![LinkedIn](https://img.shields.io/badge/-Yojit_Goyal-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yojit-goyal-050704204)
+[![LinkedIn](https://img.shields.io/badge/-Yojit_Goyal-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yojit-goyal/)
 
 </div>
 
