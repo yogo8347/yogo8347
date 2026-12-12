@@ -150,8 +150,6 @@ End-to-end system that extracts structured metadata from PDF, DOCX and TXT files
 
 <br/><br/>
 
-*if a model gives you a number, it should also give you the receipt.*
-
 *cite first. ship second. sleep... eventually.*
 
 </div>
