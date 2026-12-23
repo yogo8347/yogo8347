@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="src/desk.svg" width="100%" alt="Pixel-art night desk scene: a monkey in a hoodie and headphones codes at two monitors, with a jungle full of animals outside the windows" />
+<img src="jungle-monkey.jpg" width="100%" alt="Pixel-art night desk scene: a monkey in a hoodie and headphones codes at two monitors, with a jungle full of animals outside the windows" />
 
-<img src="src/hero.svg" width="100%" alt="Yojit Goyal. IIT Roorkee, Data Science, ML, LLM Systems. Every answer shows its proof. Beside the name, an ASCII portrait of the monkey in headphones." />
+<br/><br/>
+
+**IIT Roorkee · Data Science · ML · LLM Systems**
 
 I build question-answering and ML systems for numbers that matter, then make sure every answer can show its proof.
 
@@ -149,9 +151,17 @@ Matches business records across 24M noisy multilingual rows: multi-key blocking,
 
 ---
 
-### a year of commits, as a city
+### github stats
 
-<img src="src/city.svg" width="100%" alt="Isometric night city in a jungle: one tower for each day with GitHub contributions in the last year, taller for busier days" />
+<div align="center">
+
+<img src="https://github-readme-streak-stats.herokuapp.com?user=yogo8347&theme=tokyonight&hide_border=true&background=0D1117&ring=D2A8FF&fire=D2A8FF&currStreakLabel=58A6FF" height="160" alt="GitHub streak" />
+
+<br/>
+
+<img src="https://github-readme-stats.vercel.app/api?username=yogo8347&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" height="160" alt="GitHub stats" />
+
+</div>
 
 ---
 
